@@ -20,6 +20,58 @@
   .footer{background:#2f322e;color:#f1eee7;padding:40px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-inner strong{font-family:var(--serif);font-size:26px;font-weight:500}.footer-inner span{font-family:var(--serif);font-style:italic;font-size:20px;color:#cfcdc3}
   @media(max-width:950px){.catalogue{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.shell{width:calc(100% - 40px)}.header-inner{min-height:74px}.brand{font-size:23px}.return{font-size:10px}.hero{padding:67px 0 60px}.hero h1{font-size:clamp(56px,14vw,84px)}.hero-body{display:block}.hero-number{display:none}.collection{padding:45px 0 75px}.section-top{display:block}.section-top h2{font-size:34px}.section-top span{display:block;margin-top:7px}.catalogue{grid-template-columns:1fr}.item h3{font-size:36px}.note{display:block}.note p{margin-top:18px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:12px}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.image-link img{transition:none}}
+  
+  /* AJUSTE VISUAL DEL CATÁLOGO · tarjetas de igual formato
+     El 1041 se fotografió desde más lejos que el 1042.
+     Estas reglas equilibran el tamaño aparente de ambos cuencos.
+     Ningún archivo de fotografía o audio se modifica. */
+  .image-link {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    background: #f5f3ef;
+  }
+  .image-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transition: transform .35s ease;
+  }
+
+  /* 1041: encuadre original amplio; acercamiento con origen hacia abajo
+     para conservar la baqueta lo mejor posible. */
+  .image-link--wide-shot img {
+    transform: scale(1.45);
+    transform-origin: 50% 70%;
+  }
+  .image-link--wide-shot:hover img {
+    transform: scale(1.47);
+  }
+
+  /* 1042 y futuras imágenes con encuadre ya cerrado. */
+  .image-link:not(.image-link--wide-shot):hover img {
+    transform: scale(1.02);
+  }
+  .item {
+    display: flex;
+    flex-direction: column;
+  }
+  .item-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .audio-panel {
+    margin-top: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .image-link img { transition: none; }
+  }
+
   </style>
 </head>
 <body>
@@ -28,15 +80,15 @@
 <section class="hero"><div class="shell"><p class="eyebrow">Colección / Biblioteca sonora</p><h1>Escucha cada<br><em>resonancia.</em></h1><div class="hero-body"><p>Un cuenco no se conoce solamente por su aspecto. Descubre nuestros instrumentos de cristal de cuarzo a través de fotografías, datos individuales y grabaciones del sonido real de cada pieza.</p><span class="hero-number">Sonido · Presencia · Armonía</span></div></div></section>
 <section class="collection"><div class="shell"><div class="section-top"><h2>Instrumentos registrados</h2><span>Serie · Cuencos de cuarzo</span></div><div class="catalogue">
 <article class="item" aria-labelledby="cuenco-1041-title">
-<a class="image-link" href="/cuencos/1041/" aria-label="Abrir ficha técnica del cuenco 1041"><img src="/cuencos/1041/cuenco-1041.webp" alt="Cuenco de cristal de cuarzo verde, código 1041, con su baqueta" loading="lazy"></a>
+<a class="image-link image-link--wide-shot" href="/cuencos/1041/" aria-label="Abrir ficha técnica del cuenco 1041"><img src="/cuencos/1041/cuenco-1041.webp" alt="Cuenco de cristal de cuarzo verde, código 1041, con su baqueta" loading="lazy"></a>
 <div class="item-body"><p class="item-kicker">Registro individual · 1041</p><h3 id="cuenco-1041-title">Cuenco verde<br><em>Fa · F</em></h3>
 <div class="meta"><span>10″ / 25,4 cm</span><span>341,0 Hz indicados</span></div>
 <div class="audio-panel"><strong>Escuchar el cuenco 1041</strong><p>Grabación original del ejemplar fotografiado. Reproducción manual.</p><audio controls preload="metadata" aria-label="Escuchar el audio del cuenco 1041"><source src="/cuencos/1041/cuenco-1041.mp3" type="audio/mpeg">Tu navegador no admite audio HTML5. <a href="/cuencos/1041/cuenco-1041.mp3">Descargar audio</a>.</audio></div>
 <div class="link-row"><a href="/cuencos/1041/">Ver ficha técnica ↗</a><span>Código 1041</span></div></div>
 </article>
 <article class="item" aria-labelledby="cuenco-1042-title">
-<a class="image-link" href="/cuencos/1042/" aria-label="Abrir ficha técnica del cuenco 1042"><img src="/cuencos/1042/cuenco-1042.webp" alt="Cuenco de cristal de cuarzo Índigo, código 1042, acompañado de baqueta" loading="lazy"></a>
-<div class="item-body"><p class="item-kicker">Registro individual · 1042</p><h3 id="cuenco-1042-title">Cuenco Índigo<br><em>La · A</em></h3>
+<a class="image-link" href="/cuencos/1042/" aria-label="Abrir ficha técnica del cuenco 1042"><img src="/cuencos/1042/cuenco-1042.webp" alt="Cuenco de cristal de cuarzo índigo, código 1042, acompañado de baqueta" loading="lazy"></a>
+<div class="item-body"><p class="item-kicker">Registro individual · 1042</p><h3 id="cuenco-1042-title">Cuenco índigo<br><em>La · A</em></h3>
 <div class="meta"><span>10″ / 25,4 cm</span><span>≈431,4 Hz en audio</span></div>
 <div class="audio-panel"><strong>Escuchar el cuenco 1042</strong><p>Grabación individual del instrumento. Reproducción manual.</p><audio controls preload="metadata" aria-label="Escuchar el audio del cuenco 1042"><source src="/cuencos/1042/cuenco-1042.mp3" type="audio/mpeg">Tu navegador no admite audio HTML5. <a href="/cuencos/1042/cuenco-1042.mp3">Descargar audio</a>.</audio></div>
 <div class="link-row"><a href="/cuencos/1042/">Ver ficha técnica ↗</a><span>Código 1042</span></div></div>
