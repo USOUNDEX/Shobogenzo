@@ -1,0 +1,30 @@
+:root{color-scheme:dark;--bg:#120f2e;--panel:#1e1947;--ink:#f6f1ff;--soft:#cdc2ee;--lila:#cdb8fa;--linea:#443b80;--coral:#ff9680;--marfil:#f6efe2}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif}
+h1,h2,.marca{font-family:"Shippori Mincho",Georgia,serif;font-weight:600;margin:0;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,36px)}h1{font-size:clamp(32px,5.2vw,50px);margin:0 0 8px}
+.b{font:500 16px/1.2 "Zen Kaku Gothic New",system-ui,sans-serif;min-height:48px;padding:12px 20px;border-radius:26px;border:1px solid #8d7fce;background:#1e1947cc;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.b:hover{border-color:var(--ink)}.b.si{background:var(--lila);border-color:var(--lila);color:#1c1540}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;padding-block:6px}
+.banda{padding:clamp(36px,5vw,64px) max(5vw,16px)}.banda>*{max-width:1240px;margin-inline:auto}
+.nota{color:var(--soft);font-size:15px}
+/* Onda de luz: ocupa la portada y se compacta al bajar */
+.escena{height:600px;height:max(600px,88vh);height:max(600px,88svh)}
+.fijo{position:fixed;inset:0 0 auto;height:max(600px,88vh);z-index:5;overflow:hidden;background:radial-gradient(60% 60% at 50% 38%,#4b3f8f,#120f2e)}
+.fijo.mini{box-shadow:0 1px 0 var(--linea),0 14px 30px #0c0a22b0}
+.fijo canvas{position:absolute;inset:0 0 auto;width:100%}
+.fijo>div{position:absolute;inset-inline:max(5vw,16px,calc(50% - 620px))}.fijo>.marca{top:24px}.fijo>.pie{bottom:14px}
+.marca{font-size:20px;display:flex;justify-content:space-between;gap:16px}.marca a{color:inherit;text-decoration:none}
+.sub{margin:0 0 12px;text-shadow:0 1px 8px var(--bg)}#estado{margin:0;height:44px;padding-top:8px;white-space:nowrap}
+/* Ficha */
+.dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.dos figure{margin:0;background:var(--marfil);border-radius:18px;overflow:hidden}.dos figure img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+dl{margin:20px 0 0}dl div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--linea)}
+dt{color:var(--soft)}dd{margin:0;text-align:right;font-weight:500}.falta{color:var(--lila);font-weight:400}
+.analisis{background:var(--panel)}.trad p{max-width:70ch;margin:16px 0 0}.trad>div{max-width:1240px}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px;margin:26px auto}
+.cifras b{display:block;font:600 34px/1.15 "Shippori Mincho",Georgia,serif;color:var(--lila)}
+.tienda{background:var(--lila);color:#1c1540}.tienda .dos{align-items:center}.tienda p{margin:10px 0 0;max-width:46ch}
+.tienda .b{background:var(--coral);border-color:var(--coral);color:#2a1030;justify-self:start}.tienda a:focus-visible{outline-color:#1c1540}
+@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}}
