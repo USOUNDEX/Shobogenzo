@@ -1,1 +1,255 @@
+<!doctype html>
+<html lang="es-CL"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuencos de cuarzo y biblioteca sonora (borrador) | Shobogenzo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 300%22%3E%3Ccircle cx=%22150%22 cy=%22150%22 r=%22138%22 fill=%22%23e6bd68%22/%3E%3Cg transform=%22translate(150 150) scale(1.18) translate(-136.6 -146.5)%22 fill=%22none%22 stroke=%22%231c1540%22 stroke-linecap=%22round%22 stroke-width=%2211%22%3E%3Cpath d=%22M95 262C93 235 97 210 88 170C84 138 85.3 95.8 87 86C89.8 70.2 91.2 56.3 94 48%22/%3E%3Cg stroke-width=%228%22%3E%3Cpath d=%22M90 200C70 190 52 186 30 170M88 140C110 128 126 120 146 100M94.3 238C116 233.1 128.6 225.3 141.5 210%22/%3E%3C/g%3E%3Cg fill=%22%231c1540%22 stroke=%22none%22%3E%3Ccircle cx=%2247%22 cy=%22162%22 r=%2210%22/%3E%3Ccircle cx=%22133%22 cy=%22106%22 r=%2210%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="Explora y escucha los cuencos de cristal de cuarzo de Shobogenzo. Grabaciones individuales y fichas técnicas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120f2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="/cuencos/luz.css">
+<style>
+#chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -6px;padding:6px;position:relative;scrollbar-width:none}#chips::-webkit-scrollbar{display:none}#chips .b{flex:none;min-width:72px;padding-inline:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid article{background:var(--panel);border-radius:18px;overflow:hidden}.grid article.on{box-shadow:0 0 0 2px var(--lila)}
+.grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--marfil);-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.grid article>div{padding:20px}.grid h2{font-size:28px;display:flex;flex-wrap:wrap;gap:0 16px;margin-bottom:12px}
+.grid .fila{flex-wrap:nowrap;gap:8px}.grid .b{flex:1 1 0;padding-inline:8px;white-space:nowrap}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+#entrada{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:24px;padding:16px;overflow:hidden}
+#entrada::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 44%,#33296e,#120f2e);transition:opacity 1s ease}
+#entrada>*{position:relative}#logoGr{width:min(58vw,42vh,340px);transform-origin:0 0}
+#entrada .txt{text-align:center;transition:opacity .35s}#entrada b{display:block;font:600 clamp(32px,5vw,46px)/1.15 "Shippori Mincho",Georgia,serif;opacity:0}
+.tres{margin:8px 0 0;font-size:18px;color:#e4dafb}.tres span{opacity:0;display:inline-block}
+#saltar{position:absolute;right:max(16px,3vw);bottom:max(20px,env(safe-area-inset-bottom))}
+#entrada.sale::before,#entrada.sale .txt,#entrada.sale #saltar{opacity:0}#entrada.sale{pointer-events:none}
+#puerta{position:fixed;inset:0;z-index:60}#tela{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#puerta::before{content:"";position:absolute;inset:auto 0 0;height:16%;background:linear-gradient(90deg,#120f2e,#3b2f7a 50%,#120f2e);transition:opacity .5s}#puerta.va::before{opacity:0}
+#abre{position:absolute;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom));transition:opacity .4s;white-space:nowrap;box-shadow:0 4px 18px #1a002a88}
+</style>
+</head>
+<body>
+<div id="puerta"><canvas id="tela" aria-hidden="true"></canvas><button class="b si" id="abre" type="button">Abrir la cortina</button></div>
+<script>document.documentElement.style.overflow='hidden'</script>
+<section class="escena" id="escena"><div class="fijo" id="fijo"><canvas id="luz" aria-hidden="true"></canvas>
+<div class="marca"><a href="/" aria-label="Shobogenzo, ir al inicio"><span class="logo" id="logoCab"></span><span class="nom">Shobogenzo<small>Sonido · Vibración · Armonía</small></span></a></div>
+<div class="pie" id="pie"><div id="textos"><h1>Escucha cada resonancia</h1></div>
+<div class="fila" id="chips" role="group" aria-label="Elegir cuenco"><button class="b" type="button" aria-pressed="false" data-elige="0801">0801</button><button class="b" type="button" aria-pressed="false" data-elige="1014">1014</button><button class="b" type="button" aria-pressed="false" data-elige="1016">1016</button><button class="b" type="button" aria-pressed="false" data-elige="1019">1019</button><button class="b" type="button" aria-pressed="false" data-elige="1024">1024</button><button class="b" type="button" aria-pressed="false" data-elige="1025">1025</button><button class="b" type="button" aria-pressed="false" data-elige="1026">1026</button><button class="b" type="button" aria-pressed="false" data-elige="1027">1027</button><button class="b" type="button" aria-pressed="false" data-elige="1040">1040</button><button class="b" type="button" aria-pressed="false" data-elige="1041">1041</button><button class="b" type="button" aria-pressed="false" data-elige="1042">1042</button><button class="b" type="button" aria-pressed="false" data-elige="1210">1210</button></div>
+<p id="estado" class="nota" role="status">Con audífonos se aprecia mejor.</p></div></div></section>
+<audio id="audio" preload="none"></audio>
+<main>
+<section class="banda" aria-label="Cuencos de cuarzo"><div class="grid">
+<article data-c="0801" data-hz="562.4"><a href="/cuencos/0801/" tabindex="-1" aria-hidden="true"><img data-photo-protected draggable="false" loading="lazy" width="1312" height="1199" src="/cuencos/0801/cuenco-0801.webp" alt=""></a>
+<div><h2><span>C♯ · Do♯</span> <span>0801</span></h2><div class="fila"><button class="b si" type="button" data-toca="0801" aria-label="Reproducir el cuenco 0801, C♯ · Do♯, blanco">Reproducir</button><a class="b" href="/cuencos/0801/" aria-label="Ficha técnica del cuenco 0801">Ficha técnica</a></div></div></article>
+<article data-c="1014" data-hz="251.5"><a href="/cuencos/1014/" tabindex="-1" aria-hidden="true"><img data-photo-protected draggable="false" loading="lazy" width="1312" height="1199" src="/cuencos/1014/cuenco-1014.webp" alt=""></a>
+<div><h2><span>B · Si</span> <span>1014</span></h2><div class="fila"><button class="b si" type="button" data-toca="1014" aria-label="Reproducir el cuenco 1014, B · Si, lila">Reproducir</button><a class="b" href="/cuencos/1014/" aria-label="Ficha técnica del cuenco 1014">Ficha técnica</a></div></div></article>
+<article data-c="1016" data-hz="247.2"><a href="/cuencos/1016/" tabindex="-1" aria-hidden="true"><img data-photo-protected draggable="false" loading="lazy" width="1312" height="1199" src="/cuencos/1014/cuenco-1014.webp" alt=""></a>
+<div><h2><span>B · Si</span> <span>1016</span></h2><div class="fila"><button class="b si" type="button" data-toca="1016" aria-label="Reproducir el cuenco 1016, B · Si, lila">Reproducir</button><a class="b" href="/cuencos/1016/" aria-label="Ficha técnica del cuenco 1016">Ficha técnica</a></div></div></article>
+<article data-c="1019" data-hz="345.4"><a href="/cuencos/1019/" tabindex="-1" aria-hidden="true"><img data-photo-protected draggable="false" loading="lazy" width="1312" height="1199" src="/cuencos/1019/cuenco-1019.webp" alt=""></a>
+<div><h2><span>F · Fa</span> <span>1019</span></h2><div class="fila"><button class="b si" type="button" data-toca="1019" aria-label="Reproducir el cuenco 1019, F · Fa, verde">Reproducir</button><a class="b" href="/cuencos/1019/" aria-label="Ficha técnica del cuenco 1019">Ficha técnica</a></div></div></article>
+<article data-c="1024" data-hz="291.4"><a href="/cuencos/1024/" tabindex="-1" aria-hidden="true"><img data-photo-protected draggable="false" loading="lazy" width="1312" height="1199" src="/cuencos/1024/cuenco-1024.webp" alt=""></a>
+<div><h2><span>D · Re</span> <span>1024</span></h2><div class="fila"><button class="b si" type="button" data-toca="1024" aria-label="Reproducir el cuenco 1024, D · Re, naranja">Reproducir</button><a class="b" href="/cuencos/1024/" aria-label="Ficha técnica del cuenco 1024">Ficha técnica</a></div></div></article>
+<article data-c="1025" data-hz="292.0"><a href="/cuencos/1025/" tabindex="-1" aria-hidden="true"><img data-photo-protected draggable="false" loading="lazy" width="1312" height="1199" src="/cuencos/1025/cuenco-1025.webp" alt=""></a>
+<div><h2><span>D · Re</span> <span>1025</span></h2><div class="fila"><button class="b si" type="button" data-toca="1025" aria-label="Reproducir el cuenco 1025, D · Re, naranja">Reproducir</button><a class="b" href="/cuencos/1025/" aria-label="Ficha técnica del cuenco 1025">Ficha técnica</a></div></div></article>
+<article data-c="1026" data-hz="290.2"><a href="/cuencos/1026/" tabindex="-1" aria-hidden="true"><img data-photo-protected draggable="false" loading="lazy" width="1312" height="1199" src="/cuencos/1026/cuenco-1026.webp" alt=""></a>
+<div><h2><span>D · Re</span> <span>1026</span></h2><div class="fila"><button class="b si" type="button" data-toca="1026" aria-label="Reproducir el cuenco 1026, D · Re, naranja">Reproducir</button><a class="b" href="/cuencos/1026/" aria-label="Ficha técnica del cuenco 1026">Ficha técnica</a></div></div></article>
+<article data-c="1027" data-hz="436.2"><a href="/cuencos/1027/" tabindex="-1" aria-hidden="true"><img data-photo-protected draggable="false" loading="lazy" width="1312" height="1199" src="/cuencos/1027/cuenco-1027.webp" alt=""></a>
+<div><h2><span>A · La</span> <span>1027</span></h2><div class="fila"><button class="b si" type="button" data-toca="1027" aria-label="Reproducir el cuenco 1027, A · La, índigo">Reproducir</button><a class="b" href="/cuencos/1027/" aria-label="Ficha técnica del cuenco 1027">Ficha técnica</a></div></div></article>
+<article data-c="1040" data-hz="435.5"><a href="/cuencos/1040/" tabindex="-1" aria-hidden="true"><img data-photo-protected draggable="false" loading="lazy" width="1312" height="1199" src="/cuencos/1027/cuenco-1027.webp" alt=""></a>
+<div><h2><span>A · La</span> <span>1040</span></h2><div class="fila"><button class="b si" type="button" data-toca="1040" aria-label="Reproducir el cuenco 1040, A · La, índigo">Reproducir</button><a class="b" href="/cuencos/1040/" aria-label="Ficha técnica del cuenco 1040">Ficha técnica</a></div></div></article>
+<article data-c="1041" data-hz="341.0"><a href="/cuencos/1041/" tabindex="-1" aria-hidden="true"><img data-photo-protected draggable="false" loading="lazy" width="1312" height="1199" src="/cuencos/1041/cuenco-1041.webp" alt=""></a>
+<div><h2><span>F · Fa</span> <span>1041</span></h2><div class="fila"><button class="b si" type="button" data-toca="1041" aria-label="Reproducir el cuenco 1041, F · Fa, verde">Reproducir</button><a class="b" href="/cuencos/1041/" aria-label="Ficha técnica del cuenco 1041">Ficha técnica</a></div></div></article>
+<article data-c="1042" data-hz="431.4"><a href="/cuencos/1042/" tabindex="-1" aria-hidden="true"><img data-photo-protected draggable="false" loading="lazy" width="1312" height="1199" src="/cuencos/1027/cuenco-1027.webp" alt=""></a>
+<div><h2><span>A · La</span> <span>1042</span></h2><div class="fila"><button class="b si" type="button" data-toca="1042" aria-label="Reproducir el cuenco 1042, A · La, índigo">Reproducir</button><a class="b" href="/cuencos/1042/" aria-label="Ficha técnica del cuenco 1042">Ficha técnica</a></div></div></article>
+<article data-c="1210" data-hz="327.7"><a href="/cuencos/1210/" tabindex="-1" aria-hidden="true"><img data-photo-protected draggable="false" loading="lazy" width="1312" height="1199" src="/cuencos/1210/cuenco-1210.webp" alt=""></a>
+<div><h2><span>E · Mi</span> <span>1210</span></h2><div class="fila"><button class="b si" type="button" data-toca="1210" aria-label="Reproducir el cuenco 1210, E · Mi, blanco">Reproducir</button><a class="b" href="/cuencos/1210/" aria-label="Ficha técnica del cuenco 1210">Ficha técnica</a></div></div></article>
+</div>
+<p class="nota" style="margin-top:28px">Los cuencos 1016, 1025, 1026, 1040 y 1042 se muestran con imágenes de referencia de la misma nota y color. Cada grabación es individual.</p></section>
+<section class="banda tienda"><div class="dos"><div><h2>Escúchalo en la tienda</h2><p>Maipú 650, Arica. Lunes a viernes de 9:00 a 14:30 y de 15:30 a 19:30; sábados de 10:00 a 18:30.</p></div>
+<a class="b" href="https://www.google.com/maps/search/?api=1&amp;query=Maip%C3%BA%20650%2C%20Arica%2C%20Chile">Cómo llegar</a></div></section>
+</main>
+<script>
+// Logo ZenDos animado. Uso: zendos(elemento, {alTerminar}) devuelve {repetir, en(t)}
+const zendos=(()=>{let n=0;
+const TR='M96 300 C92 250 98 214 88 170 C84 138 85.3 95.8 87 86 C89.8 70.2 91.2 56.3 94.0 40.5 C95.2 22.5 101.2 11.3 100.9 1.1';
+// ramas: trazo, inicio, grosor relativo, union al tronco
+const RA=[['M94.3 238 C116 233.1 128.6 225.3 141.5 210',.75,1],['M90 200 C70 190 52 186 30 170',1.05,1],['M88 140 C110 128 126 120 146 100',1.4,1],['M86 86 C66 74 54 62 42 44',1.7,.9]];
+const AVE='M0 0c2-6 9-7 11-3c2 3-1 7-4 8l-1 6-2-1 1-5c-3-1-5-3-5-5z',ALA='M7-3C3-15-8-24-21-24C-15-15-8-5 5 1Z',ALB='M5-3C9-15 20-24 33-24C27-15 20-5 7 1Z';
+// pajaritos: recorrido (4 puntos), inicio, fin, rama, union, sentido
+const PA=[{p:[[-120,30],[-40,-30],[30,95],[40,162]],a:2.5,b:4.75,r:1,u:[90,200],s:-1},{p:[[380,-40],[290,-60],[165,35],[126,108]],a:2.75,b:5.05,r:2,u:[88,140],s:1}];
+const B0=[94.3,238,111,239.5,128,239,142,235],B1=[94.3,238,116,233.1,128.6,225.3,141.5,210],JU=[[94.3,238],[90,200],[88,140],[86,86]],LADO=[1,-1,1,-1];
+const SOL=[2.5,5.3],FIN=7.1,c01=x=>x<0?0:x>1?1:x,io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,sua=x=>x*x*(3-2*x),sal=x=>1-Math.pow(1-x,3);
+return(el,o={})=>{const k='zd'+(++n),g=o.grosor||1,T=3.2*g,R=1.6*g,
+capa=c=>`<g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round"><path data-t d="${TR}" pathLength="1" stroke-width="${T}"/>${RA.map((r,i)=>`<path data-r="${i}" d="${r[0]}" pathLength="1" stroke-width="${R*r[2]}"/>`).join('')}</g>${PA.map((_,i)=>`<g data-g="${i}"><g data-p="${i}" fill="${c}"><path data-w d="${ALA}"/><path data-w d="${ALB}"/><path d="${AVE}"/></g></g>`).join('')}`;
+el.innerHTML=`<svg viewBox="0 -10 280 320" role="img" aria-label="Logo de Shobogenzo: un sol dorado, una rama y dos pájaros" style="overflow:visible;display:block;width:100%;height:auto"><defs><clipPath id="${k}c"><circle data-s cx="136.6" cy="146.5" r="116.9"/></clipPath><linearGradient id="${k}l" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="264" y2="316"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="${k}m" maskUnits="userSpaceOnUse" x="-200" y="-200" width="700" height="520"><rect x="-200" y="-200" width="700" height="520" fill="url(#${k}l)"/></mask></defs>${capa('#f6f1ff')}<g mask="url(#${k}m)"><circle data-s cx="136.6" cy="146.5" r="116.9" fill="#e6bd68"/><g clip-path="url(#${k}c)">${capa('#1c1540')}</g></g></svg>`;
+const q=s=>[...el.querySelectorAll(s)],tr=q('[data-t]'),ra=RA.map((_,i)=>q(`[data-r="${i}"]`)),gr=PA.map((_,i)=>q(`[data-g="${i}"]`)),pa=PA.map((_,i)=>q(`[data-p="${i}"]`)),so=q('[data-s]');
+const traza=(ps,p)=>{for(const x of ps){x.style.visibility=p>0?'':'hidden';if(p>=1){x.removeAttribute('stroke-dasharray');x.removeAttribute('stroke-dashoffset')}else{x.setAttribute('stroke-dasharray','1 2');x.setAttribute('stroke-dashoffset',1-p)}}};
+// vaiven que nace con cada pajarito y se apaga solo
+const onda=(d,a,v,f)=>d<=0?0:a*Math.exp(-v*d)*Math.sin(f*d)*c01((1.95-d)/.6);
+const mece=(t,i)=>PA.reduce((x,p)=>x+LADO[i]*(p.r===i?onda(t-p.b,7,2.3,8.5):onda(t-p.b-.09*Math.abs(p.r-i),2.4,2.2,7.5)),0);
+const tallo=t=>`rotate(${PA.reduce((x,p)=>x+p.s*onda(t-p.b,.7,2,6.5),0)} 96 300)`;
+const en=t=>{traza(tr,sua(c01(t/2)));
+ const z0=t-4.7,ri=z0<=0?0:z0>=1.9?1:1-Math.exp(-3.1*z0)*Math.cos(4.2*z0)*c01((1.9-z0)/.5),b=B0.map((v,i)=>v+(B1[i]-v)*ri),bd=`M${b[0]} ${b[1]} C${b[2]} ${b[3]} ${b[4]} ${b[5]} ${b[6]} ${b[7]}`;
+ for(const x of ra[0])x.setAttribute('d',bd);
+ for(const x of tr)x.setAttribute('transform',tallo(t));
+ ra.forEach((q,i)=>q.forEach(x=>x.setAttribute('transform',tallo(t)+` rotate(${mece(t,i)} ${JU[i][0]} ${JU[i][1]})`)));
+ RA.forEach((r,i)=>traza(ra[i],sal(c01((t-r[1])/.95))));
+ const h=c01((t-SOL[0])/(SOL[1]-SOL[0])),s=146.5+290*(1-(sua(h)*.65+(1-(1-h)*(1-h))*.35));for(const x of so)x.setAttribute('cy',t>=SOL[1]?146.5:s);
+ PA.forEach((v,i)=>{const w=c01((t-v.a)/(v.b-v.a)),e=sua(w)*.45+(1-Math.pow(1-w,2))*.55,m=1-e,[A,B,C,D]=v.p,x=m*m*m*A[0]+3*m*m*e*B[0]+3*m*e*e*C[0]+e*e*e*D[0],y=m*m*m*A[1]+3*m*m*e*B[1]+3*m*e*e*C[1]+e*e*e*D[1];
+  const plan=c01((w-.55)/.35),al=Math.sin(t*(21-7*w)+i*2)*(1-plan*.35)+plan*.25,cierra=1-sua(c01((w-.86)/.14)),esc=1+.55*(1-e),giro=v.s*(1-e)*-12;
+  const d=t-v.b,rot=(d>0?tallo(t)+' ':'')+`rotate(${mece(t,v.r)} ${v.u[0]} ${v.u[1]})`;
+  for(const z of gr[i]){z.setAttribute('transform',d>0?rot:'');z.style.opacity=c01(w*6)}
+  for(const z of pa[i]){z.setAttribute('transform',`translate(${x} ${y}) rotate(${giro} 6 0) translate(6 0) scale(${esc}) translate(-6 0)`);z.querySelectorAll('[data-w]').forEach(h=>{h.style.visibility=cierra>0?'':'hidden';h.setAttribute('transform',`translate(6 -1) scale(${cierra} ${(.15+.85*al)*cierra}) translate(-6 1)`)})}});
+ o.alAvanzar&&o.alAvanzar(t)};
+let id=0;const repetir=()=>{cancelAnimationFrame(id);if(matchMedia('(prefers-reduced-motion:reduce)').matches){en(FIN);return}let t0;const paso=m=>{t0??=m;const t=(m-t0)/1000*(o.vel||1);en(Math.min(t,FIN));if(t<FIN)id=requestAnimationFrame(paso);else o.alTerminar&&o.alTerminar()};en(0);id=requestAnimationFrame(paso)};
+en(FIN);return{repetir,en,parar:()=>{cancelAnimationFrame(id);en(FIN)}}}})();
+
+{zendos(document.getElementById('logoCab'),{grosor:1.9})}
+{
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const prog=(gl,vs,fs)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);gl.useProgram(p);const c={};return{p,u:(k,...v)=>gl['uniform'+v.length+'f'](c[k]??=gl.getUniformLocation(p,k),...v)}};
+const datos=(gl,p,n,a,s)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,0,0)};
+// ----- Dibujo de la tela: el arbol y el sol de ZenDos -----
+const TR='M96 300C92 250 98 214 88 170C84 138 85.3 95.8 87 86C89.8 70.2 91.2 56.3 94 40.5C95.2 22.5 101.2 11.3 100.9 1.1',RA=['M94.3 238C116 233.1 128.6 225.3 141.5 210','M90 200C70 190 52 186 30 170','M88 140C110 128 126 120 146 100','M86 86C66 74 54 62 42 44'],AVE='M0 0c2-6 9-7 11-3c2 3-1 7-4 8l-1 6-2-1 1-5c-3-1-5-3-5-5z',CORTE=112;
+const azar=s=>()=>(s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9|0,((s^s>>>13)>>>0)/4294967296);
+const pinta=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),r=azar(77);
+ x.fillStyle='#f6efe2';x.fillRect(0,0,w,h);
+ const e=Math.min(h*.50/234,w*.80/234),X=w/2-CORTE*e,Y=h*.475-146.5*e;x.save();x.translate(X,Y);x.scale(e,e);
+ const g=x.createRadialGradient(105,105,10,136.6,146.5,117);g.addColorStop(0,'#efca78');g.addColorStop(1,'#dcae52');x.fillStyle=g;x.beginPath();x.arc(136.6,146.5,116.9,0,7);x.fill();
+ x.save();x.clip();for(let i=0;i<900;i++){const a=r()*7,d=Math.sqrt(r())*116,px=136.6+Math.cos(a)*d,py=146.5+Math.sin(a)*d;x.strokeStyle=r()<.5?'#fff0b81f':'#8a5a121c';x.lineWidth=.5+r();x.beginPath();x.arc(px,py,1.5+r()*5,r()*6,r()*6+2);x.stroke()}x.restore();
+ x.strokeStyle=x.fillStyle='#1c1540';x.lineCap=x.lineJoin='round';
+ const L=(d,g)=>{x.lineWidth=g;x.stroke(new Path2D(d))};L(TR,3.4);RA.forEach(d=>L(d,1.8));
+ // el tronco sigue hasta el borde y brotan ramitas fuera del sol
+ const fin=(h-Y)/e;for(let i=0;i<40;i++){const a=i/40,b=(i+1)/40,q=t=>[96-7*Math.sin(t*2.6),299+(fin-299+6)*t];x.lineWidth=3.4+6*b*b;x.beginPath();x.moveTo(...q(a));x.lineTo(...q(b));x.stroke()}
+ const ramita=(px,py,an,l,g,n)=>{const m=7;let a=an,cx=px,cy=py;for(let i=0;i<m;i++){a+=(r()-.5)*.26+(-Math.PI/2-a)*.035;const nx=cx+Math.cos(a)*l/m,ny=cy+Math.sin(a)*l/m;x.lineWidth=Math.max(.5,g*(1-i/m*.65));x.beginPath();x.moveTo(cx,cy);x.lineTo(nx,ny);x.stroke();cx=nx;cy=ny;
+   if(n&&i>1&&r()<.52)ramita(cx,cy,a+(r()<.5?-1:1)*(.45+r()*.4),l*(.30+r()*.2),g*.55,n-1);else if(!n&&i>1&&r()<.6){x.beginPath();x.ellipse(cx+Math.cos(a+1.2)*1.6,cy+Math.sin(a+1.2)*1.6,1.7,.85,a,0,7);x.fill()}}
+   x.beginPath();x.ellipse(cx,cy,2,.95,a,0,7);x.fill()};
+ for(const[a,b,an,l,g]of[[100.9,2,-1.95,62,1.7],[100.9,2,-1.2,54,1.6],[42,44,-2.25,48,1.2],[42,44,-1.35,40,1.1],[30,170,-2.5,46,1.2],[93,322,-.55,92,1.9],[90,340,-2.55,84,1.8]])ramita(a,b,an,l,g,2);
+ for(const[a,b]of[[40,162],[126,108]]){x.save();x.translate(a,b);x.fill(new Path2D(AVE));x.restore()}
+ x.restore();
+ // costuras
+ x.strokeStyle='#b9a98a';x.lineWidth=Math.max(1,w/1100);x.setLineDash([w/170,w/240]);for(const y of[h*.052,h*.978]){x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}
+ for(const k of[-1,1]){x.beginPath();x.moveTo(w/2+k*w*.006,h*.06);x.lineTo(w/2+k*w*.006,h);x.stroke()}return c};
+// ----- Tela -----
+const ct=$('tela'),gl=ct.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:false});
+const VS=`attribute vec3 a;uniform float H[9];uniform float T,V,AL,S;uniform vec2 R;varying vec2 uv;varying float som,ov,lado;
+void main(){float u=a.x,v=a.y,s=a.z;lado=s;float q=v*8.;ov=0.;for(int i=0;i<9;i++)ov+=H[i]*max(0.,1.-abs(q-float(i)));ov=clamp(ov,0.,1.);ov=ov*ov*(3.-2.*ov);
+float w=mix(1.,R.x<R.y?.20:.15,ov);float n=6.2832*(R.x<R.y?3.:5.);
+float f=n*u+s*1.7+.8*v+T*.35;float amp=mix(.30,1.,ov);
+float br=v*v*(sin(T*.8+u*2.2+s)*.010+sin(T*1.7+u*5.+s*2.)*.004)*(1.+V*4.)+v*v*V*.035*sin(T*2.3+s);
+br*=smoothstep(0.,.3,u);float ab=.004+.010*v*v*(1.+sin(T*.55+s*1.3)*.6);
+float x=u*w+br-ab*(1.-ov)*step(.5,u)*(u-.5)*2.;
+x+=sin(f)*.012*ov;x-=S*.42;x=s<0.?-1.+x:1.-x;
+float y=1.-2.*AL*v*(1.+(.006*sin(f+.7)+.010*V*sin(T*1.9+u*4.))*smoothstep(.72,1.,v));
+som=cos(f)*amp*(.45+.55*v)+.5*cos(T*.8+u*2.2+s)*v*(.35+V);
+uv=vec2(s<0.?u*.5:1.-u*.5,v);gl_Position=vec4(x,y,0.,1.);}`;
+const FT=`precision highp float;uniform sampler2D D;uniform float O;uniform vec2 R;varying vec2 uv;varying float som,ov,lado;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
+void main(){vec3 c=texture2D(D,uv).rgb;float l=.985+.15*som;l*=mix(.93,1.,smoothstep(0.,.16,uv.y));
+vec2 g=gl_FragCoord.xy;l*=1.+.009*sin(g.x*2.1)+.009*sin(g.y*2.1)+.022*(h(floor(g))-.5);
+c*=l;c=mix(c,c*vec3(.80,.74,.95),clamp(.45-.45*som,0.,1.)*.45);
+float d=abs(uv.x-.5)*2.;float luz=exp(-d*mix(26.,7.,ov))*(.30+.45*ov)*smoothstep(.05,.4,uv.y);c+=vec3(.42,.10,.72)*luz*.55;
+c*=1.-.30*exp(-d*220.);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
+const pt=prog(gl,VS,FT),NX=90,NY=60,q=[];for(const s of[-1,1])for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const p=(a,b)=>q.push(a/NX,b/NY,s);p(i,j);p(i+1,j);p(i,j+1);p(i+1,j);p(i+1,j+1);p(i,j+1)}
+datos(gl,pt.p,'a',q,3);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+const LARGO=.93;let W=0,Hh=0;
+const mide=()=>{const d=Math.min(devicePixelRatio||1,2),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);if(w===W&&h===Hh)return;W=w;Hh=h;ct.width=w;ct.height=h;gl.viewport(0,0,w,h);
+ const m=Math.min(1,4096/Math.max(w,h));gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,pinta(Math.round(w*m),Math.round(h*LARGO*m)));pt.u('R',w,h);pt.u('AL',LARGO);};
+// ----- Sonido: roce de tela, creado aqui mismo (sin archivos) -----
+let au;const tela=(sr,abre)=>{const n=Math.round(sr*(abre?2.9:2.5)),out=[new Float32Array(n),new Float32Array(n)],E=t=>t<=0?0:t/.42*Math.exp(1-t/.42);
+ out.forEach((d,c)=>{let lo=0,ba=0,g1=0,g2=0,m=0,z=0,p=0,q=0,ob=.5;const des=c*.035;
+  for(let i=0;i<n;i++){const t=i/sr-des,w=Math.random()*2-1,e=E(t),e2=E(t-.5),en=.75*e+.62*e2;
+   // tono del roce: sube con la velocidad y baja al asentarse
+   const f=(abre?1150:1000)+1900*Math.max(e,e2*.6),k=2*Math.sin(Math.PI*Math.min(f,sr/7)/sr);lo+=k*ba;const hi=w-lo-1.15*ba;ba+=k*hi;
+   // pliegues: el roce crece y se quiebra de forma irregular
+   if(i%Math.round(sr/38)===0)ob=Math.pow(Math.random(),1.7);m+=(ob-m)*.0011*44100/sr;
+   g1+=(w-g1)*.030;g2+=(g1-g2)*.030;z+=(w-z)*.5;
+   let v=ba*.95*en*(.30+1.25*m)+g2*.85*(.7*e+.8*e2)+(w-z)*.028*en*m;
+   if(!abre){const a=t-1.15;if(a>0)v+=.16*Math.exp(-a*13)*Math.sin(2*Math.PI*(74*a+3*(1-Math.exp(-a*20))/2))*Math.min(1,a*120)+g2*.8*Math.exp(-a*9)}
+   d[i]=v*Math.min(1,(n-i)/(sr*.35))}});
+ let pk=0;for(const d of out)for(const v of d)pk=Math.max(pk,Math.abs(v));for(const d of out)for(let i=0;i<n;i++)d[i]*=.42/pk;return out};
+const roce=abre=>{try{au??=new(window.AudioContext||window.webkitAudioContext)();au.resume();const c=tela(au.sampleRate,abre),b=au.createBuffer(2,c[0].length,au.sampleRate);c.forEach((d,i)=>b.getChannelData(i).set(d));const s=au.createBufferSource();s.buffer=b;s.connect(au.destination);s.start()}catch(e){}};
+let meta=0,O=0,vel=0,V=0,Q=0;
+const LH=gl.getUniformLocation(pt.p,'H[0]'),RET=.75;let hist=[];
+const altura=(T,O)=>{hist.push([T,O]);while(hist.length>2&&hist[1][0]<T-RET-.1)hist.shift();return Array.from({length:9},(_,i)=>{const t=T-RET*i/8;let k=hist.length-1;while(k>0&&hist[k][0]>t)k--;const a=hist[k],b=hist[Math.min(k+1,hist.length-1)];return t<=a[0]||b[0]===a[0]?a[1]:a[1]+(b[1]-a[1])*Math.min(1,(t-a[0])/(b[0]-a[0]))})};
+const dibuja=(T,O,V,dt,h,S=0)=>{mide();gl.useProgram(pt.p);gl.uniform1fv(LH,h||altura(T,O));pt.u('S',S);pt.u('T',T);pt.u('V',V);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,q.length/3);
+ };
+const resto=document.querySelectorAll('.escena,main');for(const x of resto)x.inert=true;
+const libera=()=>{$('puerta').remove();document.documentElement.style.overflow='';for(const x of resto)x.inert=false;fin=true};
+let fin=false,S=0;const abrir=()=>{if(meta)return;meta=1;roce(true);$('puerta').classList.add('va');$('abre').style.opacity=0;$('abre').style.pointerEvents='none';for(const x of resto)x.inert=false;if(quieto)libera()};
+$('abre').addEventListener('click',abrir);ct.addEventListener('click',abrir);
+let px=0;addEventListener('pointermove',e=>{V=Math.min(1,V+Math.abs(e.clientX-px)/innerWidth*1.2);px=e.clientX},{passive:true});
+let ant=0;const cuadro=m=>{const dt=Math.min(.05,(m-ant)/1000||0);ant=m;
+ // resorte amortiguado: la tela tiene peso
+ vel+=((meta-O)*5.2-vel*4.3)*dt;O=Math.min(1,Math.max(0,O+vel*dt));V=Math.min(1,V*Math.exp(-dt*1.1)+Math.abs(vel)*dt*1.4);
+ if(O>.985&&meta){S=Math.min(1,S+dt/.9);if(S===1){libera();return}}dibuja(m/1000,O,V,dt,null,S*S*(3-2*S));requestAnimationFrame(cuadro)};
+if(quieto){dibuja(0,0,0,0);addEventListener('resize',()=>fin||dibuja(0,O,0,0))}else requestAnimationFrame(cuadro);
+}
+</script>
+<script>
+{
+const LUZ={lineas:60,movimiento:70,brillo:85,color:[[.46,.40,.80],[.42,.20,.52],[.86,.78,1]]};
+const $=i=>document.getElementById(i),audio=$('audio'),estado=$('estado'),FRASE=estado.textContent;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)');
+// ----- Sonido -----
+let ac,an,buf,pico=.05,tono=1,suena=null;
+const prepara=()=>{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=4096;buf=new Float32Array(an.fftSize);
+ const g=ac.createGain();g.channelCount=1;g.channelCountMode='explicit'; // mono: se oye igual en ambos oidos
+ ac.createMediaElementSource(audio).connect(g);g.connect(an);an.connect(ac.destination)}return ac.resume()};
+const marca=(id,msg)=>{suena=id;estado.textContent=msg||(id?'Sonando el cuenco '+id+'.':FRASE);
+ document.querySelectorAll('[data-elige]').forEach(b=>{const on=b.dataset.elige===id;b.classList.toggle('si',on);b.setAttribute('aria-pressed',on);if(on){const f=$('chips');f.scrollTo({left:b.offsetLeft-f.clientWidth/2+b.offsetWidth/2,behavior:quieto.matches?'auto':'smooth'})}});
+ document.querySelectorAll('[data-toca]').forEach(b=>b.textContent=b.dataset.toca===id?'Detener':'Reproducir');
+ document.querySelectorAll('[data-c]').forEach(a=>a.classList.toggle('on',a.dataset.c===id))};
+const toca=async id=>{if(suena===id){audio.pause();marca(null);return}
+ tono=parseFloat(document.querySelector('[data-c="'+id+'"]').dataset.hz)/350;pico=.02;audio.src='/cuencos/'+id+'/cuenco-'+id+'.mp3';marca(id);
+ try{const p=prepara(),q=audio.play();await p;await q}catch(e){if(suena===id&&e.name!=='AbortError')marca(null,'No se pudo cargar el audio del cuenco '+id+'.')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-elige],[data-toca]');if(b)toca(b.dataset.elige||b.dataset.toca)});
+audio.addEventListener('ended',()=>marca(null));
+const escucha=()=>{an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const r=Math.sqrt(s/buf.length);pico=Math.max(pico,r);return Math.pow(r/pico,.6)};
+// ----- La portada se compacta al bajar -----
+let MINI=290,H0=600,Z=0,CY=.38,KY=1;
+const acomoda=()=>{H0=$('escena').offsetHeight;MINI=Math.round(Math.min(360,Math.max(230,innerHeight*.38)));const h=Math.max(MINI,H0-scrollY);Z=Math.min(1,Math.max(0,scrollY/(H0-MINI)));
+ $('fijo').style.height=h+'px';$('luz').style.height=H0+'px';$('fijo').classList.toggle('mini',Z===1);
+ const o=Math.max(0,1-Z*2.2);for(const q of[$('textos'),document.querySelector('.marca')]){q.style.opacity=o;q.style.visibility=o?'':'hidden'}
+ $('pie').style.transform=`translateY(${44*Z}px)`;
+ const an=innerWidth/H0,x=Math.min(1,Math.max(0,(an-.6)/.6)),est=1-x*x*(3-2*x),ini=.38-.12*est,alto=.245*(1-.45*est)*H0;
+ CY=ini+((MINI-62)*.5/H0-ini)*Z;KY=1+(Math.min(1,(MINI-62)*.41/alto)-1)*Z};
+addEventListener('scroll',acomoda,{passive:true});addEventListener('resize',acomoda);acomoda();
+// ----- Onda de luz -----
+const cv=$('luz'),gl=cv.getContext('webgl',{antialias:false});
+if(gl){const FS=`precision highp float;uniform vec2 R;uniform float Y,K;uniform float P,N,L,B,F,Q;uniform vec3 A,E,W;
+void main(){vec2 p=(gl_FragCoord.xy-R*.5)/R.y;float an=R.x/R.y,est=1.-smoothstep(.6,1.2,an);float y=(p.y-.5+Y)/K;
+float c=max(.62,an*.52);float fase=6.28318*(p.x/c+P);
+float uno=p.x/(an*mix(.25,.30,est));float env=mix(.5+.5*cos(fase),exp(-uno*uno),F);
+float banda=smoothstep(.42,.98,env),borde=smoothstep(.12,.5,env)*(1.-smoothstep(.45,.85,env));
+float cae=.55+.45*exp(-y*y*5.);
+vec3 col=vec3(.071,.059,.180);
+col+=(A*banda*.62+E*borde*.36)*cae*(.45+.55*L)*B;
+float alto=mix(1.,.55,est)*(.035+.21*L)*(.10+.90*env*env);
+float h=exp(-pow(abs(y)/alto,2.2));
+float raya=.5+.5*cos(6.28318*(mix(p.x,sqrt(p.x*p.x+.0004),F)*N-Q*F));
+float ancho=mix(5.,1.3,h);raya=pow(raya,ancho);
+float luz=h*raya*(.05+.95*env*env)*(.25+.95*L)*B;
+float halo=exp(-pow(abs(y)/(alto*1.7),2.))*env*env*L*B;
+col+=E*halo*.42;col=mix(col,W,clamp(luz*1.5,0.,1.))+vec3(1.,.95,.85)*max(luz-.75,0.)*.5;
+col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)-.5)/255.;
+gl_FragColor=vec4(col,1.);}`;
+const pr=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(pr,h)}
+gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const la=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
+const U={};for(const k of'RPNLBAEWFQYK')U[k]=gl.getUniformLocation(pr,k);
+gl.uniform1f(U.P,0);gl.uniform1f(U.F,1);gl.uniform1f(U.B,.35+LUZ.brillo/100*1.05);gl.uniform3fv(U.A,LUZ.color[0]);gl.uniform3fv(U.E,LUZ.color[1]);gl.uniform3fv(U.W,LUZ.color[2]);
+const base=5+Math.pow(LUZ.lineas/100,1.4)*70;let Q=0,T=0,N=base*tono,L=.45,ant=0;
+const cuadro=ms=>{requestAnimationFrame(cuadro);const dt=Math.min(.05,(ms-ant)/1000||0);ant=ms;const v=quieto.matches?0:LUZ.movimiento/40;
+ T+=dt*v;Q=(Q+dt*v*(.5+.7*L))%1;
+ const obj=suena&&an?.12+.88*escucha():.42+.10*Math.sin(T*.7);
+ L+=(obj-L)*(1-Math.exp(-dt*(obj>L?7:2.2)));N+=(base*tono-N)*(1-Math.exp(-dt*1.4));
+ const d=Math.min(devicePixelRatio||1,1.75),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ gl.viewport(0,0,w,h);gl.uniform2f(U.R,w,h);gl.uniform1f(U.N,N);gl.uniform1f(U.L,L);gl.uniform1f(U.Q,Q);gl.uniform1f(U.Y,CY);gl.uniform1f(U.K,KY);gl.drawArrays(gl.TRIANGLES,0,3)};
+requestAnimationFrame(cuadro)}else cv.remove();
+// Proteccion disuasoria de las fotografias
+for(const t of['contextmenu','dragstart'])document.addEventListener(t,e=>{if(e.target.closest('img[data-photo-protected]'))e.preventDefault()});
+}
+</script>
+</body></html>
 
